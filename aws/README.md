@@ -284,17 +284,14 @@ The template implements the **ExternalId** condition in the IAM role trust polic
 The IAM role grants the following permissions:
 
 **Read-Only Permissions** (always included):
-- Cost Explorer, Billing, Cost & Usage Reports, and BCM Data Exports
-- Compute: EC2, ECS, EKS, Lambda, Auto Scaling, ELB, Compute Optimizer
-- Databases: RDS, DynamoDB, ElastiCache, MemoryDB, Redshift, DocumentDB, Neptune, Timestream, DMS
-- Storage: S3 metadata, EFS, FSx, Glacier, ECR, Backup
-- Networking: CloudFront, Route53, API Gateway
-- Data & Analytics: Glue, EMR, Step Functions, Athena, Kinesis, MSK, QuickSight, SageMaker
-- Messaging: SQS, SNS, SES, MQ, EventBridge
-- Monitoring: CloudWatch, CloudTrail, CloudWatch Logs, X-Ray
-- Security: IAM (read-only), KMS, Secrets Manager, GuardDuty, Security Hub, WAF, Config
-- Organizations, resource tags, service quotas, Trusted Advisor
-- Sustainability/Carbon footprint, Marketplace, Pricing
+- AWS managed policies: `ViewOnlyAccess`, `SecurityAudit`, `AWSBillingReadOnlyAccess` and `ComputeOptimizerReadOnlyAccess`. AWS updates these policies when it adds services.
+- Cost Explorer, BCM Data Exports, Savings Plans, Pricing, Cost Optimization Hub, Marketplace agreements, invoices, tax registrations and support plans
+- Resource settings and metadata for services that the managed policies do not cover fully
+- Enrollment in Compute Optimizer and Cost Optimization Hub
+
+**Denied reads**: the role cannot read EC2 user data, launch template user data, instance console output, Lambda code, CloudFormation templates, Glue job arguments and connection passwords, Batch, SageMaker and CodeBuild job settings, database log files, or API key values.
+
+The role can read Lambda function and ECS task settings, which include their environment variables. Store secrets in AWS Secrets Manager or Parameter Store, not in environment variables.
 
 **Conditional Read-Only Permissions**:
 - S3 bucket access (only for the CUR bucket, when applicable)

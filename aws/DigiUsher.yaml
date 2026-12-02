@@ -38,7 +38,7 @@ Mappings:
   DataExports:
     CUR2:
       DefaultQuery: >-
-        SELECT bill_bill_type, bill_billing_entity, bill_billing_period_end_date, bill_billing_period_start_date, bill_invoice_id, bill_invoicing_entity, bill_payer_account_id, bill_payer_account_name, capacity_reservation_capacity_reservation_arn, capacity_reservation_capacity_reservation_status, capacity_reservation_capacity_reservation_type, cost_category, discount, discount_bundled_discount, discount_total_discount, identity_line_item_id, identity_time_interval, line_item_availability_zone, line_item_blended_cost, line_item_blended_rate, line_item_currency_code, line_item_legal_entity, line_item_line_item_description, line_item_line_item_type, line_item_net_unblended_cost, line_item_net_unblended_rate, line_item_normalization_factor, line_item_normalized_usage_amount, line_item_operation, line_item_product_code, line_item_resource_id, line_item_tax_type, line_item_unblended_cost, line_item_unblended_rate, line_item_usage_account_id, line_item_usage_account_name, line_item_usage_amount, line_item_usage_end_date, line_item_usage_start_date, line_item_usage_type, pricing_currency, pricing_lease_contract_length, pricing_offering_class, pricing_public_on_demand_cost, pricing_public_on_demand_rate, pricing_purchase_option, pricing_rate_code, pricing_rate_id, pricing_term, pricing_unit, product, product_comment, product_fee_code, product_fee_description, product_from_location, product_from_location_type, product_from_region_code, product_instance_family, product_instance_type, product_instancesku, product_location, product_location_type, product_operation, product_pricing_unit, product_product_family, product_region_code, product_servicecode, product_sku, product_to_location, product_to_location_type, product_to_region_code, product_usagetype, reservation_amortized_upfront_cost_for_usage, reservation_amortized_upfront_fee_for_billing_period, reservation_availability_zone, reservation_effective_cost, reservation_end_time, reservation_modification_status, reservation_net_amortized_upfront_cost_for_usage, reservation_net_amortized_upfront_fee_for_billing_period, reservation_net_effective_cost, reservation_net_recurring_fee_for_usage, reservation_net_unused_amortized_upfront_fee_for_billing_period, reservation_net_unused_recurring_fee, reservation_net_upfront_value, reservation_normalized_units_per_reservation, reservation_number_of_reservations, reservation_recurring_fee_for_usage, reservation_reservation_a_r_n, reservation_start_time, reservation_subscription_id, reservation_total_reserved_normalized_units, reservation_total_reserved_units, reservation_units_per_reservation, reservation_unused_amortized_upfront_fee_for_billing_period, reservation_unused_normalized_unit_quantity, reservation_unused_quantity, reservation_unused_recurring_fee, reservation_upfront_value, savings_plan_amortized_upfront_commitment_for_billing_period, savings_plan_end_time, savings_plan_instance_type_family, savings_plan_net_amortized_upfront_commitment_for_billing_period, savings_plan_net_recurring_commitment_for_billing_period, savings_plan_net_savings_plan_effective_cost, savings_plan_offering_type, savings_plan_payment_option, savings_plan_purchase_term, savings_plan_recurring_commitment_for_billing_period, savings_plan_region, savings_plan_savings_plan_a_r_n, savings_plan_savings_plan_effective_cost, savings_plan_savings_plan_rate, savings_plan_start_time, savings_plan_total_commitment_to_date, savings_plan_used_commitment, split_line_item_actual_usage, split_line_item_net_split_cost, split_line_item_net_unused_cost, split_line_item_parent_resource_id, split_line_item_public_on_demand_split_cost, split_line_item_public_on_demand_unused_cost, split_line_item_reserved_usage, split_line_item_split_cost, split_line_item_split_usage, split_line_item_split_usage_ratio, split_line_item_unused_cost, tags FROM COST_AND_USAGE_REPORT
+        SELECT bill_bill_type, bill_billing_entity, bill_billing_period_end_date, bill_billing_period_start_date, bill_invoice_id, bill_invoicing_entity, bill_payer_account_id, bill_payer_account_name, capacity_reservation_capacity_reservation_arn, capacity_reservation_capacity_reservation_status, capacity_reservation_capacity_reservation_type, cost_analytics_billed_cost, cost_analytics_billed_rate, cost_analytics_contracted_cost, cost_analytics_contracted_rate, cost_analytics_effective_cost, cost_analytics_effective_rate, cost_analytics_list_cost, cost_analytics_list_rate, cost_analytics_public_equivalent_billed_cost, cost_analytics_public_equivalent_billed_rate, cost_analytics_public_equivalent_effective_cost, cost_analytics_public_equivalent_effective_rate, cost_analytics_public_on_demand_cost, cost_analytics_public_on_demand_rate, cost_category, discount, discount_bundled_discount, discount_total_discount, identity_line_item_id, identity_time_interval, line_item_availability_zone, line_item_blended_cost, line_item_blended_rate, line_item_currency_code, line_item_iam_principal, line_item_legal_entity, line_item_line_item_description, line_item_line_item_type, line_item_net_unblended_cost, line_item_net_unblended_rate, line_item_normalization_factor, line_item_normalized_usage_amount, line_item_operation, line_item_product_code, line_item_resource_id, line_item_tax_type, line_item_unblended_cost, line_item_unblended_rate, line_item_usage_account_id, line_item_usage_account_name, line_item_usage_amount, line_item_usage_end_date, line_item_usage_start_date, line_item_usage_type, line_item_user_identifier, pricing_currency, pricing_lease_contract_length, pricing_offering_class, pricing_public_on_demand_cost, pricing_public_on_demand_rate, pricing_purchase_option, pricing_rate_code, pricing_rate_id, pricing_term, pricing_unit, product, product_comment, product_fee_code, product_fee_description, product_from_location, product_from_location_type, product_from_region_code, product_instance_family, product_instance_type, product_instancesku, product_location, product_location_type, product_operation, product_pricing_unit, product_product_family, product_region_code, product_servicecode, product_sku, product_to_location, product_to_location_type, product_to_region_code, product_usagetype, reservation_amortized_upfront_cost_for_usage, reservation_amortized_upfront_fee_for_billing_period, reservation_availability_zone, reservation_effective_cost, reservation_end_time, reservation_modification_status, reservation_net_amortized_upfront_cost_for_usage, reservation_net_amortized_upfront_fee_for_billing_period, reservation_net_effective_cost, reservation_net_recurring_fee_for_usage, reservation_net_unused_amortized_upfront_fee_for_billing_period, reservation_net_unused_recurring_fee, reservation_net_upfront_value, reservation_normalized_units_per_reservation, reservation_number_of_reservations, reservation_recurring_fee_for_usage, reservation_reservation_a_r_n, reservation_start_time, reservation_subscription_id, reservation_total_reserved_normalized_units, reservation_total_reserved_units, reservation_units_per_reservation, reservation_unused_amortized_upfront_fee_for_billing_period, reservation_unused_normalized_unit_quantity, reservation_unused_quantity, reservation_unused_recurring_fee, reservation_upfront_value, savings_plan_amortized_upfront_commitment_for_billing_period, savings_plan_end_time, savings_plan_instance_type_family, savings_plan_net_amortized_upfront_commitment_for_billing_period, savings_plan_net_recurring_commitment_for_billing_period, savings_plan_net_savings_plan_effective_cost, savings_plan_offering_type, savings_plan_payment_option, savings_plan_purchase_term, savings_plan_recurring_commitment_for_billing_period, savings_plan_region, savings_plan_savings_plan_a_r_n, savings_plan_savings_plan_effective_cost, savings_plan_savings_plan_rate, savings_plan_start_time, savings_plan_total_commitment_to_date, savings_plan_used_commitment, split_line_item_actual_usage, split_line_item_net_split_cost, split_line_item_net_unused_cost, split_line_item_parent_resource_id, split_line_item_public_on_demand_split_cost, split_line_item_public_on_demand_unused_cost, split_line_item_reserved_usage, split_line_item_split_cost, split_line_item_split_usage, split_line_item_split_usage_ratio, split_line_item_unused_cost, tags FROM COST_AND_USAGE_REPORT
 
 Parameters:
   AccountType:
@@ -310,11 +310,13 @@ Resources:
           QueryStatement: !FindInMap [DataExports, CUR2, DefaultQuery]
           TableConfigurations:
             COST_AND_USAGE_REPORT:
-              TIME_GRANULARITY: "DAILY"
+              TIME_GRANULARITY: "HOURLY"
               INCLUDE_RESOURCES: "TRUE"
               INCLUDE_MANUAL_DISCOUNT_COMPATIBILITY: "FALSE"
               INCLUDE_SPLIT_COST_ALLOCATION_DATA: "TRUE"
               INCLUDE_CAPACITY_RESERVATION_DATA: "TRUE"
+              INCLUDE_IAM_PRINCIPAL_DATA: "TRUE"
+              INCLUDE_STANDARDIZED_COST_AND_RATE: "TRUE"
         RefreshCadence:
           Frequency: "SYNCHRONOUS"
         DestinationConfigurations:
@@ -383,242 +385,62 @@ Resources:
             Condition:
               StringEquals:
                 sts:ExternalId: !Ref ExternalId
-      ManagedPolicyArns: []
+      # AWS maintains these policies and adds new services to them, so the role keeps up
+      # without a stack update.
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/job-function/ViewOnlyAccess
+        - arn:aws:iam::aws:policy/SecurityAudit
+        - arn:aws:iam::aws:policy/AWSBillingReadOnlyAccess
+        - arn:aws:iam::aws:policy/ComputeOptimizerReadOnlyAccess
       Policies:
         - PolicyName: DigiUsherCorePermissions
           PolicyDocument:
             Version: '2012-10-17'
             Statement:
-              - Sid: DigiUsherCostAndBillingPermissions
+              # Turns on the AWS recommendation services, which are free.
+              - Sid: DigiUsherEnrollmentPermissions
                 Effect: Allow
                 Action:
-                  - ce:Describe*
-                  - ce:Get*
-                  - cur:Describe*
-                  - cur:Get*
-                  - bcm-data-exports:ListExports
-                  - bcm-data-exports:GetExport
-                  - budgets:ViewBudget
-                  - savingsplans:DescribeSavingsPlans
-                  - invoicing:GetInvoicePDF
-                  - invoicing:GetInvoiceUnit
-                  - invoicing:GetInvoiceSummary
-                  - invoicing:ListInvoiceSummaries
-                  - invoicing:BatchGetInvoiceProfile
-                  - savingsplans:DescribeSavingsPlansOfferings
-                  - savingsplans:DescribeSavingsPlansOfferingRates
-                  - pricing:GetProducts
-                Resource: "*"
-              - Sid: DigiUsherComputePermissions
-                Effect: Allow
-                Action:
-                  - ec2:Describe*
-                  - autoscaling:Describe*
-                  - application-autoscaling:Describe*
-                  - lambda:GetFunction
-                  - lambda:GetFunctionConfiguration
-                  - lambda:GetPolicy
-                  - lambda:GetProvisionedConcurrencyConfig
-                  - lambda:List*
-                  - ecs:Describe*
-                  - ecs:List*
-                  - eks:Describe*
-                  - eks:List*
-                  - elasticloadbalancing:Describe*
-                  - compute-optimizer:Get*
                   - compute-optimizer:UpdateEnrollmentStatus
+                  - cost-optimization-hub:UpdateEnrollmentStatus
                 Resource: "*"
-              - Sid: DigiUsherDatabasePermissions
-                Effect: Allow
+              # These reads return scripts, code, credentials or data, not settings.
+              # A Deny also overrides the managed policies.
+              - Sid: DigiUsherDenyContentReads
+                Effect: Deny
                 Action:
-                  - rds:DescribeDBInstances
-                  - rds:DescribeDBClusters
-                  - rds:DescribeReservedDBInstances
-                  - rds:DescribeReservedDBInstancesOfferings
-                  - rds:ListTagsForResource
-                  - dynamodb:Describe*
-                  - dynamodb:List*
-                  - elasticache:Describe*
-                  - elasticache:List*
-                  - es:Describe*
-                  - es:List*
-                  - redshift:Describe*
-                  - redshift:List*
-                  - docdb:Describe*
-                  - docdb:List*
-                  - neptune:Describe*
-                  - neptune:List*
-                  - timestream:DescribeEndpoints
-                  - timestream:DescribeDatabase
-                  - timestream:DescribeTable
-                  - timestream:ListDatabases
-                  - timestream:ListTables
-                  - dms:Describe*
-                  - dms:List*
-                  - memorydb:Describe*
-                  - memorydb:List*
-                Resource: "*"
-              - Sid: DigiUsherStoragePermissions
-                Effect: Allow
-                Action:
-                  - s3:GetBucketAcl
-                  - s3:GetBucketLocation
-                  - s3:GetBucketPolicyStatus
-                  - s3:GetBucketPublicAccessBlock
-                  - s3:GetBucketTagging
-                  - s3:GetLifecycleConfiguration
-                  - s3:GetIntelligentTieringConfiguration
-                  - s3:ListAllMyBuckets
-                  - elasticfilesystem:Describe*
-                  - fsx:Describe*
-                  - glacier:Describe*
-                  - glacier:List*
-                  - ecr:Describe*
-                  - ecr:List*
-                  - ecr:GetLifecyclePolicy
-                  - backup:Describe*
-                  - backup:List*
-                  - backup:GetBackupPlan
-                Resource: "*"
-              - Sid: DigiUsherNetworkingAndCDNPermissions
-                Effect: Allow
-                Action:
-                  - cloudfront:GetDistributionConfig
-                  - cloudfront:ListDistributions
-                  - route53:List*
-                  - route53:GetHostedZone
-                  - apigateway:GET
-                Resource: "*"
-              - Sid: DigiUsherDataAndAnalyticsPermissions
-                Effect: Allow
-                Action:
+                  - ec2:DescribeInstanceAttribute
+                  - ec2:DescribeLaunchTemplateVersions
+                  - ec2:GetLaunchTemplateData
+                  - ec2:GetConsoleOutput
+                  - ec2:GetConsoleScreenshot
+                  - ec2:GetPasswordData
+                  - autoscaling:DescribeLaunchConfigurations
+                  - lambda:GetFunction
+                  - lambda:GetLayerVersion
+                  - cloudformation:GetTemplate
+                  - glue:GetJob
                   - glue:GetJobs
-                  - glue:GetCrawlers
-                  - glue:GetDatabases
-                  - glue:ListJobs
-                  - glue:ListCrawlers
-                  - elasticmapreduce:DescribeCluster
-                  - elasticmapreduce:DescribeInstanceGroups
-                  - elasticmapreduce:ListClusters
-                  - elasticmapreduce:ListInstances
-                  - elasticmapreduce:ListInstanceGroups
-                  - states:DescribeStateMachine
-                  - states:ListStateMachines
-                  - states:ListExecutions
-                  - athena:List*
-                  - athena:GetWorkGroup
-                  - kinesis:Describe*
-                  - kinesis:List*
-                  - kafka:Describe*
-                  - kafka:List*
-                  - quicksight:List*
-                  - quicksight:DescribeDashboard
-                  - quicksight:DescribeAccountSubscription
-                  - sagemaker:List*
-                  - sagemaker:DescribeEndpoint
-                  - sagemaker:DescribeNotebookInstance
+                  - glue:GetConnection
+                  - glue:GetConnections
+                  - batch:DescribeJobDefinitions
+                  - batch:DescribeJobs
+                  - sagemaker:DescribeTrainingJob
+                  - sagemaker:DescribeProcessingJob
+                  - sagemaker:DescribeModel
+                  - codebuild:BatchGetProjects
+                  - elasticbeanstalk:DescribeConfigurationSettings
+                  - datapipeline:GetPipelineDefinition
+                  - rds:DownloadDBLogFilePortion
+                  - rds:DownloadCompleteDBLogFile
+                  - iam:GetCredentialReport
                 Resource: "*"
-              - Sid: DigiUsherMessagingPermissions
-                Effect: Allow
-                Action:
-                  - sqs:List*
-                  - sqs:GetQueueAttributes
-                  - sns:List*
-                  - sns:GetTopicAttributes
-                  - ses:GetSendQuota
-                  - ses:ListIdentities
-                  - mq:Describe*
-                  - mq:List*
-                  - events:Describe*
-                  - events:List*
-                Resource: "*"
-              - Sid: DigiUsherMonitoringAndLoggingPermissions
-                Effect: Allow
-                Action:
-                  - cloudwatch:Get*
-                  - cloudwatch:List*
-                  - cloudtrail:Describe*
-                  - cloudtrail:GetTrailStatus
-                  - cloudtrail:List*
-                  - logs:DescribeLogGroups
-                Resource: "*"
-              - Sid: DigiUsherSecurityAndCompliancePermissions
-                Effect: Allow
-                Action:
-                  - iam:GetAccessKeyLastUsed
-                  - iam:GetLoginProfile
-                  - iam:ListAccessKeys
-                  - iam:ListUsers
-                  - sso:List*
-                  - sso:Describe*
-                  - identitystore:List*
-                  - identitystore:Describe*
-                  - kms:List*
-                  - kms:DescribeKey
-                  - secretsmanager:List*
-                  - secretsmanager:DescribeSecret
-                  - guardduty:List*
-                  - guardduty:GetDetector
-                  - securityhub:GetEnabledStandards
-                  - securityhub:DescribeHub
-                  - wafv2:List*
-                  - wafv2:GetWebACL
-                  - config:Describe*
-                  - config:GetDiscoveredResourceCounts
-                Resource: "*"
-              - Sid: DigiUsherResourceExplorerPermissions
-                Effect: Allow
-                Action:
-                  - resource-explorer-2:Get*
-                  - resource-explorer-2:List*
-                  - resource-explorer-2:BatchGetView
-                  - resource-explorer-2:Search
-                Resource: "*"
-              - Sid: DigiUsherRAMPermissions
-                Effect: Allow
-                Action:
-                  - ram:GetResourceShares
-                  - ram:ListResources
-                  - ram:ListPrincipals
-                Resource: "*"
-              - Sid: DigiUsherOrganizationsAndTaggingPermissions
-                Effect: Allow
-                Action:
-                  - organizations:DescribeAccount
-                  - organizations:DescribeOrganization
-                  - organizations:DescribeOrganizationalUnit
-                  - organizations:ListAccounts
-                  - organizations:ListAccountsForParent
-                  - organizations:ListChildren
-                  - organizations:ListOrganizationalUnitsForParent
-                  - organizations:ListParents
-                  - organizations:ListRoots
-                  - organizations:ListTagsForResource
-                  - tag:GetResources
-                  - tag:GetTagKeys
-                  - tag:GetTagValues
-                  - resourcegroups:GetGroup
-                  - resourcegroups:ListGroups
-                  - servicequotas:Get*
-                  - servicequotas:List*
-                Resource: "*"
-              - Sid: DigiUsherSustainabilityPermissions
-                Effect: Allow
-                Action:
-                  - sustainability:GetCarbonFootprintSummary
-                Resource: "*"
-              - Sid: DigiUsherTrustedAdvisorPermissions
-                Effect: Allow
-                Action:
-                  - trustedadvisor:Describe*
-                  - trustedadvisor:Get*
-                  - trustedadvisor:List*
-                Resource: "*"
-              - Sid: DigiUsherMarketplacePermissions
-                Effect: Allow
-                Action:
-                  - aws-marketplace:ListEntities
-                Resource: "*"
+              - Sid: DigiUsherDenyApiKeyValues
+                Effect: Deny
+                Action: apigateway:GET
+                Resource:
+                  - arn:aws:apigateway:*::/apikeys
+                  - arn:aws:apigateway:*::/apikeys/*
         - !If
           - NeedsBucketAccess
           - PolicyName: DigiUsherS3CURAccess
@@ -685,7 +507,6 @@ Resources:
                     - rds:AddTagsToResource
                     - rds:RemoveTagsFromResource
                     - s3:PutBucketTagging
-                    - s3:DeleteBucketTagging
                     - lambda:TagResource
                     - lambda:UntagResource
                     - eks:TagResource
@@ -722,10 +543,6 @@ Resources:
                     - ecr:UntagResource
                     - fsx:TagResource
                     - fsx:UntagResource
-                    - docdb:AddTagsToResource
-                    - docdb:RemoveTagsFromResource
-                    - neptune:AddTagsToResource
-                    - neptune:RemoveTagsFromResource
                     - dms:AddTagsToResource
                     - dms:RemoveTagsFromResource
                     - timestream:TagResource
@@ -772,6 +589,234 @@ Resources:
       Tags:
         - Key: ManagedBy
           Value: DigiUsher
+
+  # Reads that the AWS managed policies on the role do not include. Managed policies of their
+  # own, because an IAM role allows 10,240 characters of inline policy in total.
+  DigiUsherCostReadPolicy:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      Description: DigiUsher read access to cost, billing, subscription and AI services
+      Roles:
+        - !Ref DigiusherIAMRole
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: DigiUsherCostReadPermissions
+            Effect: Allow
+            Action:
+              - ce:Describe*
+              - ce:Get*
+              - ce:List*
+              - bcm-data-exports:Get*
+              - bcm-data-exports:List*
+              - billing:Get*
+              - billing:List*
+              - cost-optimization-hub:Get*
+              - cost-optimization-hub:List*
+              - savingsplans:Describe*
+              - savingsplans:List*
+              - pricing:Describe*
+              - pricing:Get*
+              - pricing:List*
+              - aws-marketplace:ListEntities
+              - aws-marketplace:SearchAgreements
+              - aws-marketplace:DescribeAgreement
+              - aws-marketplace:GetAgreementTerms
+              - aws-marketplace:ViewSubscriptions
+              - user-subscriptions:List*
+              - user-subscriptions:GetCurrentPlanDetails
+              - codewhisperer:ListProfiles
+              - q:ListDashboardMetrics
+              - qbusiness:ListApplications
+              - qbusiness:GetApplication
+              - qbusiness:ListIndices
+              - qbusiness:GetIndex
+              - qbusiness:ListSubscriptions
+              - qbusiness:ListRetrievers
+              - qbusiness:ListWebExperiences
+              - aoss:List*
+              - aoss:BatchGetCollection
+              - kendra:List*
+              - kendra:DescribeIndex
+              - rekognition:DescribeProjects
+              - rekognition:DescribeProjectVersions
+              - servicequotas:Get*
+              - trustedadvisor:Get*
+              - trustedadvisor:List*
+              - support:DescribeSupportLevel
+              - supportplans:Get*
+              - supportplans:List*
+              - pricingplanmanager:GetSubscription
+              - pricingplanmanager:ListSubscriptions
+              - bcm-pricing-calculator:Get*
+              - bcm-pricing-calculator:List*
+              - bcm-recommended-actions:ListRecommendedActions
+              - bcm-dashboards:Get*
+              - bcm-dashboards:List*
+              - billingconductor:Get*
+              - billingconductor:List*
+              - tax:GetTaxRegistration
+              - tax:GetExemptions
+              - tax:List*
+              - sustainability:Get*
+              - account:GetContactInformation
+              - user-subscriptions:GetOverageConfig
+              - user-subscriptions:GetEffectiveUsageLimit
+              - user-subscriptions:GetUsageLimitHistory
+              - user-subscriptions:GetAutoTopUpRule
+              - aws-external-anthropic:GetAccountStatus
+              - aws-external-anthropic:ListDeployments
+              - aws-external-anthropic:GetDeployment
+              - nova-act:ListWorkflowDefinitions
+              - nova-act:ListWorkflowRuns
+              - osis:ListPipelines
+              - aoss:GetAccountSettings
+              - aoss:BatchGetLifecyclePolicy
+            Resource: "*"
+
+  DigiUsherServiceReadPolicy:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      Description: DigiUsher read access to resource settings
+      Roles:
+        - !Ref DigiusherIAMRole
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: DigiUsherServiceReadPermissions
+            Effect: Allow
+            Action:
+              - glue:List*
+              - athena:List*
+              - emr-serverless:List*
+              - emr-serverless:GetApplication
+              - emr-containers:List*
+              - emr-containers:DescribeVirtualCluster
+              - batch:List*
+              - batch:DescribeComputeEnvironments
+              - batch:DescribeJobQueues
+              - redshift-serverless:List*
+              - redshift-serverless:GetNamespace
+              - redshift-serverless:GetWorkgroup
+              - redshift-serverless:GetUsageLimit
+              - redshift:List*
+              - dynamodb:Describe*
+              - dynamodb:List*
+              - elasticache:List*
+              - memorydb:Describe*
+              - memorydb:List*
+              - es:List*
+              - timestream:DescribeEndpoints
+              - timestream:DescribeDatabase
+              - timestream:DescribeTable
+              - timestream:ListDatabases
+              - timestream:ListTables
+              - timestream-influxdb:List*
+              - timestream-influxdb:GetDbInstance
+              - timestream-influxdb:GetDbCluster
+              - dsql:List*
+              - dsql:GetCluster
+              - neptune-graph:ListGraphs
+              - neptune-graph:ListGraphSnapshots
+              - neptune-graph:GetGraph
+              - kinesis:Describe*
+              - kinesis:List*
+              - mq:Describe*
+              - eks:List*
+              - ecr:Describe*
+              - ecr:List*
+              - lightsail:GetInstances
+              - lightsail:GetDisks
+              - lightsail:GetBuckets
+              - lightsail:GetRelationalDatabases
+              - lightsail:GetLoadBalancers
+              - lightsail:GetContainerServices
+              - appstream:DescribeFleets
+              - appstream:DescribeImageBuilders
+              - appstream:DescribeStacks
+              - gamelift:List*
+              - gamelift:DescribeFleetAttributes
+              - gamelift:DescribeFleetCapacity
+              - gamelift:DescribeFleetUtilization
+              - s3:GetIntelligentTieringConfiguration
+              - s3express:List*
+              - s3tables:List*
+              - s3tables:GetTableBucket*
+              - s3tables:GetTableStorageClass
+              - s3tables:GetTableMaintenanceConfiguration
+              - s3vectors:ListVectorBuckets
+              - s3vectors:ListIndexes
+              - s3vectors:GetVectorBucket
+              - s3vectors:GetIndex
+              - backup:Describe*
+              - backup:List*
+              - network-firewall:List*
+              - network-firewall:DescribeFirewall
+              - vpc-lattice:List*
+              - vpc-lattice:GetService
+              - vpc-lattice:GetServiceNetwork
+              - vpc-lattice:GetTargetGroup
+              - aps:List*
+              - aps:DescribeWorkspace
+              - grafana:List*
+              - grafana:DescribeWorkspace
+              - logs:Describe*
+              - cloudtrail:Describe*
+              - cloudtrail:List*
+              - identitystore:Describe*
+              - identitystore:List*
+              - secretsmanager:List*
+              - ses:GetSendQuota
+              - resource-explorer-2:BatchGetView
+              - resource-explorer-2:Get*
+              - resource-explorer-2:List*
+              - resource-explorer-2:Search
+              - resource-groups:GetGroup
+              - resource-groups:ListGroups
+              - tag:GetTagValues
+              - macie2:GetMacieSession
+              - macie2:GetUsageStatistics
+              - macie2:GetUsageTotals
+              - macie2:ListClassificationJobs
+              - macie2:DescribeClassificationJob
+              - macie2:DescribeBuckets
+              - macie2:GetAutomatedDiscoveryConfiguration
+              - odb:List*
+              - odb:GetCloudExadataInfrastructure
+              - odb:GetCloudVmCluster
+              - odb:GetCloudAutonomousVmCluster
+              - odb:GetAutonomousDatabase
+              - evs:List*
+              - evs:GetEnvironment
+              - networkmanager:List*
+              - networkmanager:GetCoreNetwork
+              - networkmanager:GetNetworkResourceCounts
+              - ec2:GetCapacityManagerMetricData
+              - lambda:GetCapacityProvider
+              - lambda:GetFunctionScalingConfig
+              - logs:ListLogGroups
+              - logs:ListAggregateLogGroupSummaries
+              - pi:GetResourceMetrics
+              - pi:ListAvailableResourceMetrics
+              - drs:DescribeSourceServers
+              - drs:DescribeRecoveryInstances
+              - devops-guru:GetCostEstimation
+              - devops-guru:ListMonitoredResources
+              - rum:ListAppMonitors
+              - rum:GetAppMonitor
+              - internetmonitor:ListMonitors
+              - networkmonitor:ListMonitors
+              - networkflowmonitor:ListMonitors
+              - securitylake:ListDataLakes
+              - medialive:ListChannels
+              - medialive:ListReservations
+              - medialive:ListMultiplexes
+              - mediaconvert:ListQueues
+              - mediatailor:ListChannels
+              - datazone:ListDomains
+              - workspaces-web:ListPortals
+              - omics:List*
+            Resource: "*"
 
 Outputs:
   IAMRoleArn:
