@@ -1,0 +1,26 @@
+aws/DigiUsher.yaml
+  s_da7ba646abd050::t_c0aac974612f95 41,318-319,388-394,400-401,406-410,412-428,430-453,457-458,465-476,479-482,484-491,493-501,504-514,518,520-521,525-526,532-533,536-562,574-575
+  s_da7ba646abd050::t_0541dcba67f030 411,429,483,492,563-568,570-573
+aws/README.md
+  s_da7ba646abd050::t_dea3f92673c693 292
+  s_da7ba646abd050::t_b302643a95e663 293-294
+  s_da7ba646abd050::t_d0b20426aace49 290-291
+  s_da7ba646abd050::t_427c115ebb3531 287-288
+  s_da7ba646abd050::t_5f110366326eae 289
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e4d7116bee4b64c41589b8d520db9e2a7eedf19c",
+  "prompts": {},
+  "sessions": {
+    "s_da7ba646abd050": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "aaf21b6a-32d3-4ed2-98d4-0a0c7b72c2ce",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Gaganpreet Arora <me@gaganpreet.in>"
+    }
+  }
+}
