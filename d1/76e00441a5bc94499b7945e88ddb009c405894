@@ -1,0 +1,25 @@
+azure/.terraform.lock.hcl
+  s_a2e7cd29400102::t_c5b7cff1a98146 1-62
+gcp/.terraform.lock.hcl
+  s_a2e7cd29400102::t_dc4f119c10ff2f 1-22
+oci/.terraform.lock.hcl
+  s_a2e7cd29400102::t_f4819de9ba09b3 1-46
+google-workspace/.terraform.lock.hcl
+  s_a2e7cd29400102::t_841888d3bf15cf 1-22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d176e00441a5bc94499b7945e88ddb009c405894",
+  "prompts": {},
+  "sessions": {
+    "s_a2e7cd29400102": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2160fee9-94ac-454e-8217-14cb5cfcfd55",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Gaganpreet Arora <me@gaganpreet.in>"
+    }
+  }
+}
