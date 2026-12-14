@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Publish the template next to this script, from any working directory.
+cd "$(dirname "$0")"
+
 BUCKET="digiusher-cf-templates"
 PREFIX="templates"
 TEMPLATE="DigiUsher.yaml"
