@@ -1,0 +1,19 @@
+databricks/README.md
+  s_af02da863e3b06::t_9799eb65b52ee8 39-42,216-222
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "be6a399436736f1e5305977678f2dfce8ebdf3a8",
+  "prompts": {},
+  "sessions": {
+    "s_af02da863e3b06": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "427357c6-497b-4ba9-a69a-9531fad5898d",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "pranshu raj <pranshuraj65536@gmail.com>"
+    }
+  }
+}
