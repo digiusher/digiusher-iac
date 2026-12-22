@@ -1,0 +1,21 @@
+databricks/databricks_configuration.tf
+  s_525ff8037b6a89::t_8c1bcc2bc62e8a 39-56,86-87,91-96,105-107,109,124-126
+databricks/README.md
+  s_525ff8037b6a89::t_d17c3d9fa17f45 30,64-71,116
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9570b122280d75b430f71e1140c733cd1426f922",
+  "prompts": {},
+  "sessions": {
+    "s_525ff8037b6a89": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "142d8eff-5c3e-465f-883f-be9d0a507881",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Gaganpreet Arora <me@gaganpreet.in>"
+    }
+  }
+}
