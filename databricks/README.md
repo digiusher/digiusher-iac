@@ -36,7 +36,10 @@ environment beyond the service principal and its grants.
 - **Terraform** — version 1.3 or higher
 - **Python 3** with `databricks-sql-connector`, `databricks-sdk`, `pandas`, `pyarrow`
 - A Databricks **personal access token** with `all APIs` scope (see below)
-- **Account admin and Workspace admin** rights (needed to create service principals and assign grants)
+- **Account admin**, **workspace admin** and **metastore admin** rights. Workspace admin creates the
+  service principal and sets the warehouse permission. Databricks requires account admin together with
+  metastore admin to grant access to system tables; `MANAGE` on the `system` catalog can replace
+  metastore admin. An account can have no metastore admin by default; an account admin can assign one.
 
 ### Create a Personal Access Token
 
@@ -209,6 +212,13 @@ After deployment, provide DigiUsher with these four values:
 | `DATABRICKS_HTTP_PATH` | `terraform output -raw http_path` |
 | `DATABRICKS_CLIENT_ID` | `terraform output -raw client_id` |
 | `DATABRICKS_CLIENT_SECRET` | `terraform output -raw client_secret` |
+
+### Add the service principal to your other workspaces
+
+Terraform adds the service principal only to the workspace in `workspace_host`. Add it to each other
+workspace in the account console (**Workspaces** → the workspace → **Permissions**), so that DigiUsher
+can list the apps, AI Search (Vector Search) endpoints, Lakebase database instances and Lakebase
+projects there. Billing data covers all workspaces without this step.
 
 ---
 
