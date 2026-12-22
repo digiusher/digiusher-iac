@@ -36,6 +36,24 @@ variable "service_principal_name" {
   default     = "digisuher-focus-reader"
 }
 
+variable "grant_ai_gateway" {
+  description = "Grant read access to system.ai_gateway (AI Gateway usage). Set false if the schema is not enabled in your metastore, because the grant then fails."
+  type        = bool
+  default     = true
+}
+
+variable "grant_audit" {
+  description = "Optional: grant SELECT on system.access.audit"
+  type        = bool
+  default     = false
+}
+
+variable "grant_lakebase" {
+  description = "Optional: grant read access to system.lakebase"
+  type        = bool
+  default     = false
+}
+
 # ── Provider ──────────────────────────────────────────────────────────────────
 
 provider "databricks" {
@@ -65,9 +83,17 @@ resource "databricks_permissions" "warehouse" {
 }
 
 # ── Unity Catalog grants ──────────────────────────────────────────────────────
+# The same grants as the setup guide in the DigiUsher app: USE SCHEMA and SELECT on each
+# schema that DigiUsher reads, so a new table in one of them needs no new grant.
 
 locals {
   sp_id = databricks_service_principal.digiusher_focus_reader.application_id
+
+  read_schemas = concat(
+    ["billing", "compute", "lakeflow", "serving", "query"],
+    var.grant_ai_gateway ? ["ai_gateway"] : [],
+    var.grant_lakebase ? ["lakebase"] : [],
+  )
 }
 
 resource "databricks_grant" "system_catalog" {
@@ -76,28 +102,11 @@ resource "databricks_grant" "system_catalog" {
   privileges = ["USE_CATALOG"]
 }
 
-resource "databricks_grant" "billing_schema" {
-  schema     = "system.billing"
+resource "databricks_grant" "read_schema" {
+  for_each   = toset(local.read_schemas)
+  schema     = "system.${each.value}"
   principal  = local.sp_id
-  privileges = ["USE_SCHEMA"]
-}
-
-resource "databricks_grant" "billing_usage" {
-  table      = "system.billing.usage"
-  principal  = local.sp_id
-  privileges = ["SELECT"]
-}
-
-resource "databricks_grant" "billing_list_prices" {
-  table      = "system.billing.list_prices"
-  principal  = local.sp_id
-  privileges = ["SELECT"]
-}
-
-resource "databricks_grant" "billing_account_prices" {
-  table      = "system.billing.account_prices"
-  principal  = local.sp_id
-  privileges = ["SELECT"]
+  privileges = ["USE_SCHEMA", "SELECT"]
 }
 
 resource "databricks_grant" "access_schema" {
@@ -112,104 +121,9 @@ resource "databricks_grant" "access_workspaces_latest" {
   privileges = ["SELECT"]
 }
 
-resource "databricks_grant" "compute_schema" {
-  schema     = "system.compute"
-  principal  = local.sp_id
-  privileges = ["USE_SCHEMA"]
-}
-
-resource "databricks_grant" "compute_clusters" {
-  table      = "system.compute.clusters"
-  principal  = local.sp_id
-  privileges = ["SELECT"]
-}
-
-resource "databricks_grant" "compute_warehouses" {
-  table      = "system.compute.warehouses"
-  principal  = local.sp_id
-  privileges = ["SELECT"]
-}
-
-resource "databricks_grant" "lakeflow_schema" {
-  schema     = "system.lakeflow"
-  principal  = local.sp_id
-  privileges = ["USE_SCHEMA"]
-}
-
-resource "databricks_grant" "lakeflow_pipelines" {
-  table      = "system.lakeflow.pipelines"
-  principal  = local.sp_id
-  privileges = ["SELECT"]
-}
-
-resource "databricks_grant" "lakeflow_jobs" {
-  table      = "system.lakeflow.jobs"
-  principal  = local.sp_id
-  privileges = ["SELECT"]
-}
-
-resource "databricks_grant" "query_schema" {
-  schema     = "system.query"
-  principal  = local.sp_id
-  privileges = ["USE_SCHEMA"]
-}
-
-resource "databricks_grant" "query_history" {
-  table      = "system.query.history"
-  principal  = local.sp_id
-  privileges = ["SELECT"]
-}
-
-resource "databricks_grant" "compute_node_timeline" {
-  table      = "system.compute.node_timeline"
-  principal  = local.sp_id
-  privileges = ["SELECT"]
-}
-
-resource "databricks_grant" "compute_instance_pools" {
-  table      = "system.compute.instance_pools"
-  principal  = local.sp_id
-  privileges = ["SELECT"]
-}
-
-resource "databricks_grant" "compute_warehouse_events" {
-  table      = "system.compute.warehouse_events"
-  principal  = local.sp_id
-  privileges = ["SELECT"]
-}
-
-resource "databricks_grant" "serving_schema" {
-  schema     = "system.serving"
-  principal  = local.sp_id
-  privileges = ["USE_SCHEMA"]
-}
-
-resource "databricks_grant" "serving_served_entities" {
-  table      = "system.serving.served_entities"
-  principal  = local.sp_id
-  privileges = ["SELECT"]
-}
-
-resource "databricks_grant" "serving_endpoint_usage" {
-  table      = "system.serving.endpoint_usage"
-  principal  = local.sp_id
-  privileges = ["SELECT"]
-}
-
-resource "databricks_grant" "lakeflow_job_run_timeline" {
-  table      = "system.lakeflow.job_run_timeline"
-  principal  = local.sp_id
-  privileges = ["SELECT"]
-}
-
-resource "databricks_grant" "lakeflow_job_task_run_timeline" {
-  table      = "system.lakeflow.job_task_run_timeline"
-  principal  = local.sp_id
-  privileges = ["SELECT"]
-}
-
-resource "databricks_grant" "lakeflow_job_tasks" {
-  table      = "system.lakeflow.job_tasks"
+resource "databricks_grant" "access_audit" {
+  count      = var.grant_audit ? 1 : 0
+  table      = "system.access.audit"
   principal  = local.sp_id
   privileges = ["SELECT"]
 }

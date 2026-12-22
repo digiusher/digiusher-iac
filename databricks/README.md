@@ -27,7 +27,7 @@ environment beyond the service principal and its grants.
 | Service principal | Identity used by DigiUsher to query billing data |
 | OAuth client secret | Credential for the service principal |
 | Warehouse permission (`CAN_USE`) | Allows the SP to run queries |
-| Unity Catalog grants | Read access to system billing, compute, access, lakeflow schemas |
+| Unity Catalog grants | Read access to the system schemas billing, compute, lakeflow, serving, query and ai_gateway, and to `system.access.workspaces_latest` |
 
 ---
 
@@ -36,7 +36,10 @@ environment beyond the service principal and its grants.
 - **Terraform** — version 1.3 or higher
 - **Python 3** with `databricks-sql-connector`, `databricks-sdk`, `pandas`, `pyarrow`
 - A Databricks **personal access token** with `all APIs` scope (see below)
-- **Account admin and Workspace admin** rights (needed to create service principals and assign grants)
+- **Account admin**, **workspace admin** and **metastore admin** rights. Workspace admin creates the
+  service principal and sets the warehouse permission. Databricks requires account admin together with
+  metastore admin to grant access to system tables; `MANAGE` on the `system` catalog can replace
+  metastore admin. An account can have no metastore admin by default; an account admin can assign one.
 
 ### Create a Personal Access Token
 
@@ -60,6 +63,14 @@ You need four values before running Terraform:
 | `workspace_host` | Your workspace URL, e.g. `abc-123.cloud.databricks.com` (no `https://`) |
 | `databricks_account_id` | [accounts.cloud.databricks.com](https://accounts.cloud.databricks.com) → top-right corner |
 | `warehouse_id` | SQL warehouse → **Connection details** → last segment of the HTTP path |
+
+Three optional variables control the grants:
+
+| Variable | Default | What it does |
+|---|---|---|
+| `grant_ai_gateway` | `true` | Read access to `system.ai_gateway`. Set `false` if the schema is not enabled in your metastore, because the grant then fails. |
+| `grant_audit` | `false` | `SELECT` on `system.access.audit` |
+| `grant_lakebase` | `false` | Read access to `system.lakebase` |
 
 **Finding your values from the workspace URL:**
 
@@ -105,7 +116,7 @@ terraform plan
 ```
 
 Confirm it will create: 1 service principal, 1 secret, 1 warehouse permission,
-and 11 Unity Catalog grants. Nothing else.
+and 9 Unity Catalog grants (11 with `grant_audit` and `grant_lakebase`). Nothing else.
 
 ### 5. Apply
 
@@ -201,6 +212,13 @@ After deployment, provide DigiUsher with these four values:
 | `DATABRICKS_HTTP_PATH` | `terraform output -raw http_path` |
 | `DATABRICKS_CLIENT_ID` | `terraform output -raw client_id` |
 | `DATABRICKS_CLIENT_SECRET` | `terraform output -raw client_secret` |
+
+### Add the service principal to your other workspaces
+
+Terraform adds the service principal only to the workspace in `workspace_host`. Add it to each other
+workspace in the account console (**Workspaces** → the workspace → **Permissions**), so that DigiUsher
+can list the apps, AI Search (Vector Search) endpoints, Lakebase database instances and Lakebase
+projects there. Billing data covers all workspaces without this step.
 
 ---
 
