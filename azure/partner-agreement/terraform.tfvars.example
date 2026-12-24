@@ -1,0 +1,31 @@
+# CSP partner (Microsoft Partner Agreement) billing export
+#
+# Copy to terraform.tfvars and fill in. Run as a partner user who is a Global
+# Administrator (or Partner Center Admin agent / Billing admin) and Owner of
+# the storage subscription.
+
+# Partner tenant
+tenant_id = "REPLACE_WITH_PARTNER_TENANT_ID"
+
+# Partner-tenant subscription for the storage account.
+# Not a customer subscription and not a shared-services subscription.
+subscription_id = "REPLACE_WITH_PARTNER_SUBSCRIPTION_ID"
+
+# az billing account list --query "[?agreementType=='MicrosoftPartnerAgreement'].{name:name, displayName:displayName}"
+billing_account_id = "REPLACE_WITH_MPA_BILLING_ACCOUNT_NAME"
+
+# customer: one FOCUS export per customer (documented)
+# billing_account: one FOCUS export for everything (test first)
+export_scope = "customer"
+
+# Leave empty for every active customer with an Azure plan
+customer_ids         = []
+exclude_customer_ids = []
+
+# "Billing account reader": list customers and read costs
+# "Billing account contributor": also run historical backfills
+service_principal_billing_role = "Billing account reader"
+
+# Storage (leave name empty for an auto-generated name)
+storage_account_name   = ""
+storage_container_name = "digiusher-focus-exports"
