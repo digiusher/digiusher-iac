@@ -1,0 +1,13 @@
+# CSP partner: Partner Center billing API access
+#
+# Copy to terraform.tfvars and fill in. Run as a partner Global Administrator
+# or Privileged Role Administrator.
+
+# Partner tenant
+tenant_id = "REPLACE_WITH_PARTNER_TENANT_ID"
+
+# Partner Center billing currency (Partner Center: Account settings > Billing profile)
+billing_currency = "USD"
+
+# Optional: client secret expiry (RFC3339). Leave unset for the Entra default.
+# client_secret_end_date = "2028-12-31T00:00:00Z"

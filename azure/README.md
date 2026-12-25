@@ -91,6 +91,7 @@ You'll have one of these scenarios:
 | **3** | MCA | `invoice_section` |
 | **4** | MOSP/Pay-as-you-go only | Not supported |
 | **5** | CSP customer, no access to the partner billing account | `subscription` |
+| **6** | CSP partner: costs of all of the partner's customers | Separate config: see [`partner-center/`](partner-center/README.md) |
 
 ---
 
