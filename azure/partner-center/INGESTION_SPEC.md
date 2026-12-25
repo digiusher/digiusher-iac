@@ -32,8 +32,9 @@ manifest with:
 - `dataFormat`: `compressedJSONLines` (gzip, one JSON object per line)
 
 DigiUsher downloads the files with the SAS token and stores its own copy. The
-SAS token expires (Microsoft does not document how long it lasts), so download
-right after the job completes. If the token has expired, request a new export.
+manifest link and the SAS token expire (Microsoft does not document how long
+they last), so download right after the job completes. An expired manifest
+returns `410 Gone`: request a new export.
 
 ## 3. Authentication
 
@@ -79,8 +80,10 @@ reconciliation datasets.
    and `completed` in the resource definition.
 4. For each blob in `blobs[]`, download `{rootDirectory}/{blob.name}?{sasToken}`,
    gunzip it and read it as JSON Lines.
-5. If `status` is `failed`, log the `error` and retry the whole export later
-   with backoff. Do not retry more than a few times a day for the same dataset.
+5. If `status` is `failed`, or the manifest returns `410 Gone`, log it and
+   start again from step 1 with backoff. Do not cap the number of polls in
+   step 2: follow `Retry-After` until the job finishes or fails. Do not retry
+   more than a few times a day for the same dataset.
 
 Store the raw files first, then parse them:
 
@@ -118,6 +121,8 @@ GET https://api.partnercenter.microsoft.com/v1/invoices
 ```
 
 - Token: client credentials with `resource=https://api.partnercenter.microsoft.com`.
+  This is a different token from the Graph token: a Graph token is not valid
+  for the Partner Center API.
 - Microsoft documents app-only access for this call. The app must also be
   known to Partner Center: the partner adds it under Account settings
   (User management > Microsoft Entra applications, or App management). This is a
@@ -126,6 +131,9 @@ GET https://api.partnercenter.microsoft.com/v1/invoices
   download path in the response is "deprecated". The invoice list itself should
   still be usable. Use the invoice `id` with the Graph billed exports above.
   Confirm this on the first real call.
+
+Microsoft's billing sample notes that only invoices from September 2023
+onward are available through the billed exports.
 
 **Without invoice access**, DigiUsher keeps only unbilled data: the current
 period, plus the last period until it rolls off. The final `last` snapshot is
@@ -186,9 +194,11 @@ explorer and forecasting.
 - **Covered usage is in daily rated usage.** For reservations, `AdditionalInfo`
   has a `ReservationOrderId` property. For savings plans, `BenefitType` is
   `SavingsPlan` and `BenefitOrderId` is set.
-- **Covered usage has no cost.** Microsoft documents that savings plan rows
-  show zero in `BillingPreTaxTotal`. Reservation rows are expected to be the
-  same, because reservation charges are not in daily rated usage (to confirm).
+- **Covered usage has no cost.** Microsoft documents this for both: "Azure
+  reservation: Usage is shown, but charges appear only when usage exceeds the
+  prepurchased capacity limit", and the same for savings plans ("Understand
+  your bill and reconciliation files"). Savings plan rows show zero in
+  `BillingPreTaxTotal`.
 - **The charge is in invoice reconciliation.** Commitment lines have
   `TermAndBillingCycle` that contains "Reservation" or "Savings Plan", and a
   `ReservationOrderId`. Other fields: `CustomerId`, `Subtotal` (pretax, billing
@@ -295,16 +305,15 @@ billed at pay-as-you-go prices and is normal usage: `amortized_cost` =
 ## 12. To confirm with the first real data
 
 1. The shape of `AdditionalInfo` and the name of the `ReservationOrderId` key.
-2. That reservation-covered rows have `BillingPreTaxTotal` = 0.
-3. Whether `UnitPrice` is set on covered rows.
-4. The format of `Tags`.
-5. `ChargeStartDate`/`ChargeEndDate` on upfront commitment lines.
-6. How long the SAS token in the manifest lasts.
-7. That `GET /v1/invoices` lists invoices after 15 May 2025 with the app-only
+2. Whether `UnitPrice` is set on covered rows.
+3. The format of `Tags`.
+4. `ChargeStartDate`/`ChargeEndDate` on upfront commitment lines.
+5. How long the SAS token in the manifest lasts.
+6. That `GET /v1/invoices` lists invoices after 15 May 2025 with the app-only
    token, after the partner adds the app in Partner Center.
-8. Whether unbilled `last` still returns data after that period's invoice is
+7. Whether unbilled `last` still returns data after that period's invoice is
    issued.
-9. The value of `status` for a finished export: `succeeded` or `completed`.
+8. The value of `status` for a finished export: `succeeded` or `completed`.
 
 ## References (Microsoft Learn)
 
@@ -321,5 +330,8 @@ billed at pay-as-you-go prices and is normal usage: `amortized_cost` =
   https://learn.microsoft.com/partner-center/billing/azure-savings
 - Microsoft Graph partner billing API:
   https://learn.microsoft.com/graph/api/resources/partners-billing-api-overview
+- Understand your bill and reconciliation files (reservation usage at zero charge):
+  https://learn.microsoft.com/partner-center/billing/read-your-bill
+- Microsoft billing sample (C#): https://github.com/microsoft/Partner-Center-Billing-Recon-Samples
 - Get a collection of invoices:
   https://learn.microsoft.com/partner-center/developer/get-a-collection-of-invoices
